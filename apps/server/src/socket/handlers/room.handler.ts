@@ -35,7 +35,7 @@ export function removeUserFromRoom(roomId: string, socketId: string): RoomUser |
   return removed;
 }
 
-export function roomHandler(io: Server, socket: Socket): void {
+export function roomHandler(io: Server | any, socket: Socket): void {
   // join-room event
   socket.on('join-room', async (data: {
     roomId: string;

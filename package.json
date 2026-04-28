@@ -12,8 +12,14 @@
     "dev:server": "npm run dev --workspace=apps/server",
     "build:web": "npm run build --workspace=apps/web",
     "build:server": "npm run build --workspace=apps/server",
+    "start:web": "npm run start --workspace=apps/web",
+    "start:server": "npm run start --workspace=apps/server",
     "dev": "concurrently \"npm run dev:server\" \"npm run dev:web\"",
-    "lint": "npm run lint --workspace=apps/web"
+    "build": "npm run build:server && npm run build:web",
+    "start": "concurrently \"npm run start:server\" \"npm run start:web\"",
+    "lint": "npm run lint --workspace=apps/web",
+    "setup": "npm install && echo 'ℹ️  Setup complete! Run: npm run dev'",
+    "check-health": "echo '🏥 Checking MeetNow health...' && curl -s http://localhost:8000/health | jq . || echo '⚠️  Server not responding on port 8000'"
   },
   "devDependencies": {
     "concurrently": "^8.2.2",

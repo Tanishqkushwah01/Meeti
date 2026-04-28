@@ -30,10 +30,10 @@ const SERVER_URL = process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:8000"
 
 const scheduleSchema = z.object({
   title: z.string().min(1, "Title is required").max(100),
-  description: z.string().max(500).optional(),
+  description: z.string().max(500).optional().or(z.literal("")),
   scheduledAt: z.string().min(1, "Date and time required"),
-  timezone: z.string().default("UTC"),
-  invitees: z.string().optional(),
+  timezone: z.string().min(1, "Timezone is required"),
+  invitees: z.string().optional().or(z.literal("")),
 });
 
 type ScheduleFormData = z.infer<typeof scheduleSchema>;

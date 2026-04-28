@@ -4,7 +4,7 @@
 import { Server, Socket } from 'socket.io';
 import { Message } from '../../models/Message.model';
 
-export function chatHandler(io: Server, socket: Socket): void {
+export function chatHandler(io: Server | any, socket: Socket): void {
   socket.on('send-message', async (data: {
     roomId: string;
     message: string;
